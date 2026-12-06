@@ -1,4 +1,4 @@
-﻿apiVersion: apps/v1
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: telemetry
@@ -12,7 +12,7 @@ metadata:
   annotations:
     org.bstu.github: toxiic-peach
 spec:
-  replicas: 0
+  replicas: 3
   selector:
     matchLabels:
       app: telemetry
@@ -69,4 +69,3 @@ spec:
             limits:
               cpu: 300m
               memory: 256Mi
-
