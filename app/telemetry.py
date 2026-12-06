@@ -1,6 +1,6 @@
-"""Телеметрия «СмартДома»: HTTP-сервис с метриками Prometheus и OTel-трейсами.
+﻿"""РўРµР»РµРјРµС‚СЂРёСЏ В«РЎРјР°СЂС‚Р”РѕРјР°В»: HTTP-СЃРµСЂРІРёСЃ СЃ РјРµС‚СЂРёРєР°РјРё Prometheus Рё OTel-С‚СЂРµР№СЃР°РјРё.
 
-Префикс метрик и SLO берутся из ENV (в лабе 8 — из Helm values).
+РџСЂРµС„РёРєСЃ РјРµС‚СЂРёРє Рё SLO Р±РµСЂСѓС‚СЃСЏ РёР· ENV (РІ Р»Р°Р±Рµ 8 вЂ” РёР· Helm values).
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ STU_ID = os.getenv("STU_ID", "unknown")
 STU_VARIANT = os.getenv("STU_VARIANT", "unknown")
 APP_VERSION = os.getenv("APP_VERSION", "1.0.0")
 ALERT_THRESHOLD_C = float(os.getenv("ALERT_THRESHOLD_C", "30"))
-FAIL_RATE = float(os.getenv("FAIL_RATE", "0"))  # имитация 5xx для проверки алертов
+FAIL_RATE = float(os.getenv("FAIL_RATE", "0"))  # РёРјРёС‚Р°С†РёСЏ 5xx РґР»СЏ РїСЂРѕРІРµСЂРєРё Р°Р»РµСЂС‚РѕРІ
 POD = socket.gethostname()
 
 REQUESTS = Counter(
@@ -42,7 +42,7 @@ tracer = trace.get_tracer("telemetry")
 
 
 def evaluate_reading(temp: float, threshold: float = ALERT_THRESHOLD_C) -> dict:
-    """Бизнес-логика: тревога, если температура выше порога."""
+    """Р‘РёР·РЅРµСЃ-Р»РѕРіРёРєР°: С‚СЂРµРІРѕРіР°, РµСЃР»Рё С‚РµРјРїРµСЂР°С‚СѓСЂР° РІС‹С€Рµ РїРѕСЂРѕРіР°."""
     return {"temp_c": temp, "threshold_c": threshold, "alert": temp > threshold}
 
 
@@ -100,7 +100,7 @@ class Handler(BaseHTTPRequestHandler):
             except ValueError:
                 self._send(400, {"error": "temp must be a number"})
                 return 400
-            # имитация отказа: нужно для демонстрации алерта 5xx > 3%
+            # РёРјРёС‚Р°С†РёСЏ РѕС‚РєР°Р·Р°: РЅСѓР¶РЅРѕ РґР»СЏ РґРµРјРѕРЅСЃС‚СЂР°С†РёРё Р°Р»РµСЂС‚Р° 5xx > 3%
             if FAIL_RATE > 0 and random.random() < FAIL_RATE:
                 with tracer.start_as_current_span("process.reading") as child:
                     child.set_attribute("device.id", device)
@@ -117,7 +117,7 @@ class Handler(BaseHTTPRequestHandler):
             return 200
         if url.path == "/":
             self._send(200, {
-                "service": "telemetry", "version": APP_VERSION, "pod": POD,
+                "service": "telemetry", "version": APP_VERSION, "release": "1.1.0", "pod": POD,
                 "student_id": STU_ID, "variant": STU_VARIANT,
                 "metric_prefix": METRIC_PREFIX, "fail_rate": FAIL_RATE,
             })
@@ -147,3 +147,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
