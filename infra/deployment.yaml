@@ -32,7 +32,7 @@ spec:
     spec:
       containers:
         - name: telemetry
-          image: ghcr.io/toxiic-peach/telemetry:6cf5f87ca6d92030001ff5486907c38e62eb37d9
+          image: ghcr.io/toxiic-peach/telemetry:37cd427329ff147b95d7bc725012864f9de026ac
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
